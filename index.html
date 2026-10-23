@@ -37,9 +37,10 @@ main{padding-bottom:100px}.cd{padding:14px}}
 <div class="cd"><p class="hh">2 · Choose a style</p><div class="st" id="sy"></div></div>
 <div class="cd"><p class="hh">3 · Pick a topic</p><div class="chips" id="tp"></div></div>
 <div class="cd"><p class="hh">4 · Fine-tune the copy</p><p class="note" style="margin:0 0 6px">Tip: tap any text on the post to jump to its box.</p>
-<label>Headline</label><textarea id="hd" rows="2"></textarea><label>Subtext</label><input id="sb"><label>Button text</label><input id="cb">
+<div data-f="a b c d e"><label>Headline</label><textarea id="hd" rows="2"></textarea><label>Subtext</label><input id="sb"><label>Button text</label><input id="cb"></div>
 <div data-f="a b"><label>Code (a few short lines)</label><textarea id="cd" class="mono" rows="4"></textarea></div>
 <div data-f="e"><label>Four tiles (emoji + word, one per line)</label><textarea id="gd" rows="4"></textarea></div>
+<div data-f="f"><label>Quick pick: which cheatsheet?</label><div class="chips" id="csp"></div><label>Headline (the benefit, why they need it)</label><input id="bn"><label>Cheatsheet name</label><input id="cs"><label>About it (1–2 short sentences)</label><textarea id="cx" rows="3"></textarea><label>What’s inside (one point per line, max 4)</label><textarea id="ct" rows="4"></textarea><label>Button text</label><input id="cu"><p class="note">The contents are sample text. Edit them to match the real cheatsheet before posting. The download link is added to the caption automatically.</p></div>
 <div data-f="c"><label>Big number</label><input id="sn"><label>Number label</label><input id="sl"></div>
 <div data-f="d"><label>Quote</label><textarea id="qt" rows="3"></textarea><label>Who said it</label><input id="qa"><p class="note">The quote is an example. Replace it with a real parent review before posting.</p></div>
 <label>Size</label><div class="chips" id="sz"></div></div>
@@ -58,7 +59,7 @@ sunset:{l:"Sunset Pop",bg:"#ff9a3d",bg2:"#ffd36b",ink:"#2a1300",ac:"#7a2200",mu:
 ocean:{l:"Ocean Slate",bg:"#0f2b3d",bg2:"#1f6f8b",ink:"#eaf7ff",ac:"#7fe0ff",mu:"#a9d3e6",pl:"#7fe0ff",pt:"#0f2b3d",hex:"rgba(127,224,255,.15)",card:1},
 violet:{l:"Neon Violet",bg:"#1b1035",bg2:"#4b2a9a",ink:"#ffffff",ac:"#e0a8ff",mu:"#c9b8f0",pl:"#e0a8ff",pt:"#1b1035",hex:"rgba(224,168,255,.16)",card:1},
 rose:{l:"Rose Quartz",bg:"#ffd1dc",bg2:"#ff9aa2",ink:"#3a0f1a",ac:"#8a1c3c",mu:"#6b2a3c",pl:"#3a0f1a",pt:"#ffd1dc",hex:"rgba(255,255,255,.35)"}};
-const SY=[["a","Bold Statement","Big headline, floating code card"],["b","Terminal Focus","Full-width code window"],["c","Stat Callout","One giant number"],["d","Quote Card","Testimonial style"],["e","Build Grid","Four ideas to build"]];
+const SY=[["a","Bold Statement","Big headline, floating code card"],["b","Terminal Focus","Full-width code window"],["c","Stat Callout","One giant number"],["d","Quote Card","Testimonial style"],["e","Build Grid","Four ideas to build"],["f","Cheatsheet","New free download"]];
 const TP={trial:{n:"🎯 Trial Class",h:"Try a free demo class",s:"Meet a real teacher. Build a real project.",c:"DM for more info",cd:"def my_first_big_idea():\n  imagine(\"anything\")\n  build_it()",fn:"first_class.py",sn:"1:1",sl:"personal attention",q:"My daughter built her first game in one class and has not stopped since!",qa:"Parent of a young coder",tl:"Not sure where to start? Try a class and see what sparks.",tg:"#trialclass #kidsclasses",g:"🎮 Games\n📱 Apps\n🌐 Websites\n🤖 AI bots"},
 scratch:{n:"🧩 Scratch",h:"Make your first game with Scratch",s:"Drag, drop and bring ideas to life",c:"DM for more info",cd:"when green flag clicked\nforever\n  move 10 steps\n  if on edge, bounce",fn:"project.sb3",sn:"6–18",sl:"ages welcome",q:"He explains his Scratch projects to the whole family now.",qa:"Parent of a Scratch learner",tl:"Scratch turns ideas into games and animations, block by block.",tg:"#scratch #scratchprogramming",g:"🎬 Animations\n🎮 Games\n📖 Stories\n❓ Quizzes"},
 python:{n:"🐍 Python",h:"Learn Python by building things",s:"Real code. Real projects. Real fun.",c:"DM for more info",cd:"name = \"InfiBee\"\nfor i in range(3):\n  print(\"Hello\", name)",fn:"main.py",sn:"100%",sl:"project based",q:"Python finally clicked for her once she built her own project.",qa:"Parent of a Python student",tl:"Python is the friendliest first “real” language, and kids love watching their code come alive.",tg:"#python #pythonforkids",g:"🎮 Games\n🤖 Bots\n📊 Data\n🛠️ Tools"},
@@ -76,8 +77,8 @@ eu:{o:"Online coding classes for kids, taught live in English 🌍 Future skills
 kr:{o:"Online coding classes for kids in Korea 🐝✨ A fun first step into coding",s:"Know a parent who’d love this? Send it to them 📩 Save for later 🔖",t:"#InfiBeeCoders #kidscoding #codingforkids #koreaparents #seoulkids #learntocode #onlinelearning #STEMkids",tz:"Asia/Seoul",w:[[[1,2,3,4,5],20],[[6],10]],wl:"weekdays 8–10 pm and Saturday mornings (KST)",lc:"Seoul"},
 ae:{o:"Online coding classes for kids in the UAE 🌟 Raise a young creator 🐝",s:"Know a parent who’d love this? Send it to them 📩 Save for later 🔖",t:"#InfiBeeCoders #dubaikids #uaeparents #kidscoding #dubaimoms #abudhabikids #learntocode #STEMeducation",tz:"Asia/Dubai",w:[[[1,2,3,4,5],20],[[6],10]],wl:"evenings 8–10 pm and weekends (GST)",lc:"Dubai"}};
 for(const k in RX)Object.assign(R[k],RX[k]);
-const S={th:"cream",st:"a",tp:"trial",h:1350,r:"us"},B=[];const $=i=>document.getElementById(i),cv=$("cv"),IMG=new Image();
-const FM={gd:"gd",hd:"hd",sb:"sb",cb:"cb",cd:"cd",sn:"sn",sl:"sl",qt:"qt",qa:"qa"};
+const S={th:"cream",st:"a",tp:"trial",h:1350,r:"us",bn:"Stop forgetting Python syntax",cs:"Python Cheatsheet",cx:"Your one-page guide to Python basics: write, run and fix your first programs with confidence.",ct:"Variables & data types\nLoops & if/else\nFunctions in 1 minute\nBug-fixing checklist",cu:"Download now for free"},B=[];const $=i=>document.getElementById(i),cv=$("cv"),IMG=new Image();
+const FM={gd:"gd",hd:"hd",sb:"sb",cb:"cb",cd:"cd",sn:"sn",sl:"sl",qt:"qt",qa:"qa",bn:"bn",cs:"cs",cx:"cx",ct:"ct",cu:"cu"};
 function load(k){const t=TP[k];S.tp=k;S.hd=t.h;S.sb=t.s;S.cb=t.c;S.cd=t.cd;S.sn=t.sn;S.sl=t.sl;S.qt=t.q;S.qa=t.qa;S.gd=t.g;for(const f in FM)$(f).value=S[f]}
 function wrap(x,t,f,w){x.font=f;const o=[];t.split("\n").forEach(p=>{let l="";for(const d of p.split(" ")){const m=l?l+" "+d:d;if(x.measureText(m).width>w&&l){o.push(l);l=d}else l=m}o.push(l)});return o}
 function rr(x,a,b,w,h,r){x.beginPath();x.roundRect(a,b,w,h,r)}
@@ -101,7 +102,7 @@ const g=x.createLinearGradient(0,0,W*.6,H);g.addColorStop(0,T.bg);g.addColorStop
 comb(x,W+10,H*.46,74,T);comb(x,-30,H*.68,64,T);spark(x,W-110,H*.64,34,T.ac);spark(x,120,H*.38,26,T.ac);spark(x,W-170,H*.3,18,T.ac);spark(x,100,H-190,22,T.ac);spark(x,W-90,H-150,18,T.ac);
 const hf=f=>`700 ${f}px Poppins`,lh=st=="b"?150:H>1500?250:H>1300?210:160,lw=lh*(IMG.width/IMG.height||.87),ly=H>1500?110:60;
 const bx=W-150,by=ly+lh*.55;x.save();x.setLineDash([2,20]);x.strokeStyle=T.ac;x.lineWidth=8;x.beginPath();x.moveTo(W/2+lw/2+50,ly+lh+34);x.bezierCurveTo(W/2+lw/2+170,ly+lh+130,bx-130,by+120,bx-34,by+52);x.stroke();x.restore();bee(x,bx,by,lh*.95,.22);
-x.save();x.translate(150,ly+lh*.52);x.rotate(-.12);x.fillStyle=T.pl;rr(x,-108,-34,216,68,34);x.fill();x.lineWidth=4;x.strokeStyle=T.ink;x.stroke();x.fillStyle=T.pt;x.font="700 27px Poppins";x.textAlign="center";x.textBaseline="middle";x.fillText("LIVE · 1:1",0,2);x.restore();
+if(st!="f"){x.save();x.translate(150,ly+lh*.52);x.rotate(-.12);x.fillStyle=T.pl;rr(x,-108,-34,216,68,34);x.fill();x.lineWidth=4;x.strokeStyle=T.ink;x.stroke();x.fillStyle=T.pt;x.font="700 27px Poppins";x.textAlign="center";x.textBaseline="middle";x.fillText("LIVE · 1:1",0,2);x.restore();}
 if(T.card){x.fillStyle="#fffbea";rr(x,W/2-lw/2-26,ly-18,lw+52,lh+36,44);x.fill()}if(IMG.complete&&IMG.width)x.drawImage(IMG,W/2-lw/2,ly,lw,lh);
 const top=ly+lh+(T.card?48:24),foot=H-64,ch=100,cy=foot-52-ch,av=cy-24-top;x.textAlign="center";x.textBaseline="middle";const HL=[1,T.pl,T.pt];
 if(st=="a"||st=="b"){const cl=S.cd.split("\n").slice(0,st=="a"?(H<1200?4:6):9);let fs,hl,sl,tot,ch2;
@@ -123,24 +124,55 @@ const bh=ql.length*qf*1.32+150,tot=bh+190,Y=top+Math.max(0,(av-tot)/2);pop(x,"qb
 x.fillStyle="#fffdf2";x.beginPath();x.moveTo(170,Y+bh-4);x.lineTo(150,Y+bh+68);x.lineTo(262,Y+bh-4);x.fill();x.stroke();rr(x,70,Y,920,bh,44);x.fill();x.stroke();x.fillRect(176,Y+bh-3,80,8);
 x.font="700 38px Poppins";x.fillStyle="#e0a100";x.fillText("★★★★★",530,Y+56)});lines(x,"qt",ql,530,Y+122,qf*1.32,"500 "+qf+"px Poppins","#1a1a1a");
 const ay=Y+bh+122;pop(x,"qa",530,ay,()=>{x.fillStyle="#fffdf2";x.beginPath();x.arc(130,ay,52,0,7);x.fill();x.stroke();bee(x,130,ay+2,74,0);x.textAlign="left";x.font=hf(38);x.fillStyle=T.ink;x.fillText("— "+S.qa,208,ay+2)});B.push({k:"qa",x:190,y:ay-34,w:760,h:68});x.textAlign="center"}
-if(S.cb){x.font=hf(46);const w=x.measureText(S.cb).width+120;pop(x,"cb",W/2,cy+ch/2,()=>{x.font=hf(46);x.fillStyle=T.pl;rr(x,W/2-w/2,cy,w,ch,ch/2);x.fill();x.fillStyle=T.pt;x.fillText(S.cb,W/2,cy+ch/2+2)});B.push({k:"cb",x:W/2-w/2,y:cy,w,h:ch})}
-pop(x,"ft",W/2,foot,()=>{x.font="500 30px Poppins";x.fillStyle=T.mu;x.fillText("Smart as a Bee, Limitless as Infinity!",W/2,foot)})}
+if(st=="f"){const items=S.ct.split("\n").map(t=>t.trim()).filter(Boolean).slice(0,4),X=90,CW=900,tx="#1a1a1a",mu2="#6b6448",bn=S.bn.trim();
+const lay=(sc,desc)=>{const pad=40*sc,pw=270*sc,lw=CW-2*pad-pw-24*sc,tf=Math.round(66*sc),df=Math.round(31*sc),il=Math.round(60*sc),h2=Math.round(60*sc),hl=h2*1.25,
+hl2=bn?wrap(x,bn,hf(h2),900).slice(0,2):[],tl=S.cs.trim()?wrap(x,S.cs.trim(),hf(tf),lw).slice(0,2):[],dl=desc&&S.cx.trim()?wrap(x,S.cx.trim(),"500 "+df+"px Poppins",lw).slice(0,3):[],
+nat=pad*2+tl.length*tf*1.15+(dl.length?14*sc+dl.length*df*1.4:0)+(items.length?24*sc+items.length*il:0),chh=Math.max(nat,330*sc),bh=54*sc,tot=bh+(hl2.length?24*sc+hl2.length*hl:0)+22*sc+chh;
+return{sc,pad,pw,lw,tf,df,il,h2,hl,hl2,tl,dl,nat,chh,bh,tot}};
+let m;for(const desc of[true,false]){for(let sc=1;sc>=.5;sc-=.05){m=lay(sc,desc);if(m.tot<=av)break}if(m.tot<=av)break}
+const{sc,pad,pw,lw,tf,df,il,h2,hl,hl2,tl,dl,nat,chh,bh}=m,Y0=top+Math.max(0,(av-m.tot)/2),bt="NEW CHEATSHEET AVAILABLE",bf=Math.round(27*sc);x.font=hf(bf);const bw=x.measureText(bt).width+80*sc;
+pop(x,"fb",W/2,Y0+bh/2,()=>{x.font=hf(bf);x.fillStyle=T.pl;rr(x,W/2-bw/2,Y0,bw,bh,bh/2);x.fill();x.lineWidth=4;x.strokeStyle="#1a1a1a";x.stroke();x.fillStyle=T.pt;x.fillText(bt,W/2,Y0+bh/2+2)});
+const hy=Y0+bh+(hl2.length?24*sc:0);if(hl2.length)lines(x,"bn",hl2,W/2,hy+hl/2,hl,hf(h2),T.ink,...HL);
+const CY=hy+hl2.length*hl+22*sc,ty=CY+pad+(chh-nat)/2,dy0=ty+tl.length*tf*1.15+(dl.length?14*sc:0),iy0=dy0+dl.length*df*1.4+(items.length?24*sc:0);
+pop(x,"cs",X+CW/2,CY+chh/2,()=>{x.fillStyle=T.ac;rr(x,X+9,CY+11,CW,chh,36);x.fill();x.fillStyle="#fffdf2";rr(x,X,CY,CW,chh,36);x.fill();x.lineWidth=5;x.strokeStyle="#1a1a1a";x.stroke();
+x.textAlign="left";x.font=hf(tf);x.fillStyle=tx;tl.forEach((l,i)=>x.fillText(l,X+pad,ty+tf*.575+i*tf*1.15));x.font="500 "+df+"px Poppins";x.fillStyle=mu2;dl.forEach((l,i)=>x.fillText(l,X+pad,dy0+df*.7+i*df*1.4));x.textAlign="center"});
+if(tl.length)B.push({k:"cs",x:X+pad,y:ty,w:lw,h:tl.length*tf*1.15});if(dl.length)B.push({k:"cx",x:X+pad,y:dy0,w:lw,h:dl.length*df*1.4});
+const ph=Math.min(pw*1.28,chh-26*sc),w2=ph/1.28,pcx=X+CW-pad-pw/2,pcy=CY+chh/2;
+pop(x,"pv",pcx,pcy,()=>{x.save();x.translate(pcx,pcy);x.rotate(.07);x.fillStyle=T.ac;rr(x,-w2/2+8,-ph/2+9,w2,ph,14);x.fill();x.fillStyle="#ffffff";rr(x,-w2/2,-ph/2,w2,ph,14);x.fill();x.lineWidth=4;x.strokeStyle="#1a1a1a";x.stroke();
+x.save();rr(x,-w2/2,-ph/2,w2,ph,14);x.clip();x.fillStyle=T.pl;x.fillRect(-w2/2,-ph/2,w2,ph*.17);x.restore();x.beginPath();x.moveTo(-w2/2,-ph/2+ph*.17);x.lineTo(w2/2,-ph/2+ph*.17);x.stroke();
+x.textAlign="center";x.fillStyle="#1a1a1a";x.font=hf(Math.round(w2*.13));x.fillText((S.cs.trim().split(" ")[0]||"Sheet").slice(0,12),0,-ph/2+ph*.09);
+for(let i=0;i<3;i++){const sy=-ph/2+ph*.23+i*ph*.25,lx=-w2/2+w2*.1,fw=w2*.8;x.fillStyle=T.ac;rr(x,lx,sy,fw*.45,ph*.03,4);x.fill();x.fillStyle="#d9d4bf";rr(x,lx,sy+ph*.06,fw,ph*.022,4);x.fill();rr(x,lx,sy+ph*.1,fw*.75,ph*.022,4);x.fill();
+x.fillStyle="#1b1710";rr(x,lx,sy+ph*.14,fw,ph*.07,6);x.fill();x.fillStyle="#fcd34d";rr(x,lx+fw*.06,sy+ph*.163,fw*.5,ph*.018,3);x.fill();x.fillStyle="#ff8a8a";rr(x,lx+fw*.6,sy+ph*.163,fw*.25,ph*.018,3);x.fill()}
+const bx=-w2*.4,by=ph*.4,br=w2*.3;x.save();x.translate(bx,by);x.rotate(-.2);x.beginPath();for(let i=0;i<24;i++){const a=Math.PI/12*i,d=i%2?br*.82:br;x.lineTo(d*Math.cos(a),d*Math.sin(a))}x.closePath();x.fillStyle="#e5383b";x.fill();x.lineWidth=3;x.strokeStyle="#1a1a1a";x.stroke();x.fillStyle="#fff";x.font=hf(Math.round(br*.6));x.fillText("FREE",0,2);x.restore();x.restore();x.textAlign="center"});
+items.forEach((t,i)=>{const iy=iy0+i*il+il/2,r=18*sc,cx0=X+pad+r;pop(x,"ci"+i,X+CW/2,iy,()=>{x.fillStyle=T.ac;x.beginPath();x.arc(cx0,iy,r,0,7);x.fill();x.lineWidth=3;x.strokeStyle="#1a1a1a";x.stroke();x.font=hf(Math.round(24*sc));x.fillStyle="#fffdf2";x.textAlign="center";x.fillText("✓",cx0,iy+2);
+let f=Math.round(36*sc);x.font="600 "+f+"px Poppins";while(x.measureText(t).width>lw-r*2-18*sc&&f>16){f--;x.font="600 "+f+"px Poppins"}x.textAlign="left";x.fillStyle=tx;x.fillText(t,X+pad+r*2+18*sc,iy+2);x.textAlign="center"})});
+if(items.length)B.push({k:"ct",x:X+pad,y:iy0,w:lw,h:items.length*il})}
+const CB=st=="f"?S.cu:S.cb,CK=st=="f"?"cu":"cb";
+if(CB){x.font=hf(46);const w=x.measureText(CB).width+120;pop(x,"cb",W/2,cy+ch/2,()=>{x.font=hf(46);x.fillStyle=T.pl;rr(x,W/2-w/2,cy,w,ch,ch/2);x.fill();x.fillStyle=T.pt;x.fillText(CB,W/2,cy+ch/2+2)});B.push({k:CK,x:W/2-w/2,y:cy,w,h:ch})}
+pop(x,"ft",W/2,foot,()=>{const f=st=="f";x.font=f?"700 32px Poppins":"500 30px Poppins";x.fillStyle=f?T.ink:T.mu;x.fillText(f?"👇 Check the caption for the download link":"Smart as a Bee, Limitless as Infinity!",W/2,foot)})}
 function vis(){document.querySelectorAll("[data-f]").forEach(e=>e.classList.toggle("hide",!e.dataset.f.split(" ").includes(S.st)))}
 function tzOff(tz,d){const p={};new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(d).forEach(x=>p[x.type]=x.value);return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-d.getTime()}
 function zoned(tz,y,m,d,h){const g=Date.UTC(y,m-1,d,h);let t=g-tzOff(tz,new Date(g));t=g-tzOff(tz,new Date(t));return new Date(t)}
 function nextSlot(r){const now=Date.now();let best=null;for(let i=0;i<8;i++){const p={};new Intl.DateTimeFormat("en-US",{timeZone:r.tz,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date(now+i*864e5)).forEach(x=>p[x.type]=x.value);const dow=new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay();r.w.forEach(([ds,h])=>{if(ds.includes(dow)){const c=zoned(r.tz,+p.year,+p.month,+p.day,h);if(c>now+18e5&&(!best||c<best))best=c}})}return best}
 const fmt=(d,tz)=>d.toLocaleString("en-US",{timeZone:tz,weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
-function altText(){return`Instagram post for parents: "${S.hd.replace(/\n/g," ")}". ${S.sb} InfiBee live 1:1 online coding classes for kids.`}
+function altText(){return S.st=="f"?`Instagram post: new free ${S.cs} for kids learning to code. ${S.cx} Download now for free from InfiBee Coders.`:`Instagram post for parents: "${S.hd.replace(/\n/g," ")}". ${S.sb} InfiBee live 1:1 online coding classes for kids.`}
 function hcount(){const v=$("ca").value,n=(v.match(/#[^\s#]+/g)||[]).length;$("hc").textContent=n+" hashtag"+(n==1?"":"s")+" · "+v.length+"/2200 characters"+(n>5?" ⚠ Instagram allows only 5. Remove "+(n-5)+" or the caption may not post.":"");$("hc").style.color=n>5||v.length>2200?"#c0392b":""}
-function caption(){const r=R[S.r],n=Math.min(5,+$("nn").value),t=TP[S.tp],seen=new Set(),pool=r.t.split(" "),all=[pool[0],t.tg.split(" ")[0],...pool.slice(1)];const tg=all.filter(h=>{const k=h.toLowerCase();return seen.has(k)?0:seen.add(k)}).slice(0,n).join(" ");
-$("ca").value=`${r.o}\n\n${S.hd.replace(/\n/g," ")}\n${S.sb}\n\n${t.tl}\n${r.b}\n\n${r.s}\n${r.c}\n\n${tg}`;
+function caption(){const r=R[S.r],n=Math.min(5,+$("nn").value),t=TP[S.tp],seen=new Set(),pool=r.t.split(" "),all=[pool[0],S.st=="f"?"#cheatsheet":t.tg.split(" ")[0],...(S.st=="f"?["#freeresources"]:[]),...pool.slice(1)];const tg=all.filter(h=>{const k=h.toLowerCase();return seen.has(k)?0:seen.add(k)}).slice(0,n).join(" ");
+const its=S.ct.split("\n").map(a=>a.trim()).filter(Boolean).slice(0,4);
+$("ca").value=S.st=="f"?`📄 NEW free cheatsheet: ${S.cs}!\n${S.bn} 👇\n\n${S.cx}${its.length?"\n\nInside:\n"+its.map(a=>"✅ "+a).join("\n"):""}\n\n⬇️ ${S.cu}:\nhttps://infibee.vercel.app/#resources\n\n💬 Comment “${(S.cs.trim().split(/\s+/)[0]||"GUIDE").toUpperCase().replace(/[^A-Z0-9]/g,"")}” and we’ll send you the link too!\n\n${r.s}\n\n${tg}`:`${r.o}\n\n${S.hd.replace(/\n/g," ")}\n${S.sb}\n\n${t.tl}\n${r.b}\n\n${r.s}\n${r.c}\n\n${tg}`;
 const nx=nextSlot(r),slot=nx?`<br><b>Next good slot:</b> ${fmt(nx,r.tz)} · <b>your time:</b> ${fmt(nx)}`:"";
 $("ti").innerHTML=`Starting-point windows for ${r.l}: ${r.wl}.${slot}<br>Check Insights → Total followers → Most active times and trust that over any generic window.`;
-$("rc").innerHTML=`<b>Max-reach checklist for ${r.l}</b><ul style="margin:6px 0 0;padding-left:18px"><li><b>5 hashtags max</b> (Instagram’s limit). Tags only label the topic: brand + topic + local/audience tags. Skip generic ones like #reels or #explore.</li><li><b>Keywords first:</b> the opening line carries the searchable words; only about 125 characters show before “more”. Repeat them in the on-image text and alt text.</li><li><b>Make it send-worthy:</b> sends per reach and watch time are Instagram’s top ranking signals, so keep the “send/save” line.</li><li><b>Tag a location:</b> ${r.lc}.</li><li><b>Format:</b> export 3–5 styles and post them as one swipeable carousel; add a Reel or two each week and stay consistent.</li></ul>`;hcount();return tg}
+$("rc").innerHTML=`<b>Max-reach checklist for ${r.l}</b><ul style="margin:6px 0 0;padding-left:18px"><li><b>5 hashtags max</b> (Instagram’s limit). Tags only label the topic: brand + topic + local/audience tags. Skip generic ones like #reels or #explore.</li><li><b>Keywords first:</b> the opening line carries the searchable words; only about 125 characters show before “more”. Repeat them in the on-image text and alt text.</li><li><b>Make it send-worthy:</b> sends per reach and watch time are Instagram’s top ranking signals, so keep the “send/save” line.</li><li><b>Tag a location:</b> ${r.lc}.</li>${S.st=="f"?"<li><b>Link &amp; comments:</b> links inside Instagram captions are not clickable, so also put it in your bio or a Stories link sticker. The caption promises to send the link to anyone who comments, so reply to those comments (or delete that line).</li>":""}<li><b>Format:</b> export 3–5 styles and post them as one swipeable carousel; add a Reel or two each week and stay consistent.</li></ul>`;hcount();return tg}
 function mark(){[["th","th"],["sy","st"],["tp","tp"],["sz","h"],["rg","r"]].forEach(([id,k])=>[...$(id).children].forEach(b=>b.classList.toggle("on",String(b.dataset.k)===String(S[k]))));vis()}
 function mk(id,items,fn,html){const e=$(id);items.forEach(it=>{const b=document.createElement("button");b.innerHTML=html(it);b.dataset.k=it[0];b.onclick=()=>{fn(it[0]);mark()};e.appendChild(b)})}
 mk("th",Object.keys(TH).map(k=>[k,TH[k].l]),k=>{S.th=k;draw()},it=>`<i style="background:linear-gradient(135deg,${TH[it[0]].bg},${TH[it[0]].bg2})"></i>${it[1]}`);
-mk("sy",SY,k=>{S.st=k;draw()},it=>`${it[1]}<small>${it[2]}</small>`);
+const CSP=[["Python","Python Cheatsheet","Your one-page guide to Python basics: write, run and fix your first programs with confidence.","Variables & data types\nLoops & if/else\nFunctions in 1 minute\nBug-fixing checklist","Stop forgetting Python syntax"],
+["Scratch","Scratch Cheatsheet","A colourful quick guide to Scratch blocks. Build games and animations step by step.","Motion, looks & sound blocks\nEvents & loops\nVariables & scores\nMini game ideas","Build your first Scratch game faster"],
+["HTML & CSS","HTML & CSS Cheatsheet","Build and style your first web page. The most useful tags and colour tricks on one page.","Common HTML tags\nColours, fonts & layout\nButtons & links\nYour first web page","Make your first web page in minutes"],
+["JavaScript","JavaScript Cheatsheet","Make web pages come alive. The must-know JavaScript basics in one handy page.","Variables & functions\nEvents & clicks\nLoops & arrays\nSimple game logic","Make web pages that react to clicks"],
+["AI Basics","AI Basics Cheatsheet","A kid-friendly guide to how AI works and how to talk to it.","What is AI?\nWriting good prompts\nBuilding an AI bot\nUsing AI safely","Talk to AI like a pro"]];
+mk("csp",CSP,k=>{const c=CSP.find(a=>a[0]===k);S.cs=c[1];S.cx=c[2];S.ct=c[3];S.bn=c[4];["bn","cs","cx","ct"].forEach(f=>$(f).value=S[f]);draw();caption()},it=>it[0]);
+mk("sy",SY,k=>{const pf=S.st=="f";S.st=k;draw();if(pf||k=="f")caption()},it=>`${it[1]}<small>${it[2]}</small>`);
 mk("tp",Object.keys(TP).map(k=>[k,TP[k].n]),k=>{load(k);draw();caption()},it=>it[1]);
 mk("sz",[[1350,"Post 4:5"],[1080,"Square"],[1920,"Story / Reel"]],h=>{S.h=h;draw()},it=>it[1]);
 mk("rg",Object.keys(R).map(k=>[k,R[k].l]),k=>{S.r=k;caption()},it=>it[1]);
@@ -182,7 +214,7 @@ toast(ok?`Video saved ✓ (${ext.toUpperCase()}${ext==="webm"?" · convert to MP
 }catch(e){console.error(e);toast("Couldn’t record the video in this browser.")}
 finally{AN=null;REC=0;btns.forEach(b=>b.disabled=false);draw()}}
 $("vd").onclick=$("vd2").onclick=makeVideo;
-$("sp").onclick=$("sp2").onclick=()=>{const ks=Object.keys(TH),r=a=>a[Math.floor(Math.random()*a.length)];S.th=r(ks);S.st=r(SY)[0];mark();draw()};
+$("sp").onclick=$("sp2").onclick=()=>{const ks=Object.keys(TH),r=a=>a[Math.floor(Math.random()*a.length)],pf=S.st=="f";S.th=r(ks);S.st=r(SY)[0];mark();draw();if(pf||S.st=="f")caption()};
 $("sv2").onclick=()=>$("sv").onclick();$("c3").onclick=()=>$("c1").onclick();
 load("trial");mark();caption();draw();IMG.onload=draw;IMG.src=LOGO;
 (document.fonts?Promise.all([400,500,700].map(w=>document.fonts.load(`${w} 40px Poppins`))):Promise.resolve()).then(draw).catch(()=>{});
